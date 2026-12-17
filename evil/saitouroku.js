@@ -13,6 +13,13 @@ namae.addEventListener('keydown', e => {
 			e.target.value += 'あ';
 	}
 });
+namae.addEventListener('paste', e => {
+	e.preventDefault();
+	const text = event.clipboardData.getData('text');
+	const modified = 'あ'.repeat(text.length);
+	e.target.setRangeText(modified, e.target.selectionStart, e.target.selectionEnd, 'end');
+});
+
 function guruguru(target) {
 	const range = 0x3094 - 0x3041;
 	target.textContent = String.fromCharCode(Math.random() * range + 0x3041);

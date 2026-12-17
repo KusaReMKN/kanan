@@ -16,7 +16,9 @@ namae.addEventListener('keydown', e => {
 namae.addEventListener('paste', e => {
 	e.preventDefault();
 	const text = event.clipboardData.getData('text');
-	const modified = 'あ'.repeat(text.length);
+	const segmenter = new Intl.Segmenter("ja-JP", {granularity: "grapheme"});
+	const textLength = [...segmenter.segment(text)].length;
+	const modified = 'あ'.repeat(textLength);
 	e.target.setRangeText(modified, e.target.selectionStart, e.target.selectionEnd, 'end');
 });
 function guruguru(target) {
